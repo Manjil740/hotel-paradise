@@ -1,0 +1,229 @@
+    <section class="dining-section section" id="dining" aria-labelledby="dining-title">
+      <div class="container">
+        <div class="dining-intro" data-reveal>
+          <div class="dining-photo">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85" alt="Warmly lit restaurant with beautifully set tables" width="1200" height="900" loading="lazy">
+            <span class="photo-caption">THE PALM ROOM · FROM ISLAND TO TABLE</span>
+          </div>
+          <div class="dining-copy">
+            <p class="eyebrow">A TASTE OF PLACE</p>
+            <h2 id="dining-title">Good food.<br>Long evenings.<br><em>Great company.</em></h2>
+            <p>Fresh from the sea. Picked from the garden. Our kitchen follows the seasons and the simple belief that the best meals become memories.</p>
+            <a class="text-link" href="#reserve">A table is waiting for you <span class="link-line" aria-hidden="true"></span></a>
+            <div class="dining-hours">
+              <span>BREAKFAST <b>07:00–10:30</b></span>
+              <span>DINNER <b>18:00–22:00</b></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-header">
+          <div>
+            <p class="eyebrow">THE PALM ROOM MENU</p>
+            <h3>Follow your appetite.</h3>
+          </div>
+          <p>Seasonal ingredients. A world of inspiration.</p>
+        </div>
+
+        <div class="tabs menu-tabs" id="menu-tabs" role="tablist" aria-label="Food categories" data-tab-group>
+          <button id="starters-tab" type="button" role="tab" aria-selected="true" aria-controls="starters">Starters</button>
+          <button id="mains-tab" type="button" role="tab" aria-selected="false" aria-controls="mains" tabindex="-1">Mains</button>
+          <button id="desserts-tab" type="button" role="tab" aria-selected="false" aria-controls="desserts" tabindex="-1">Desserts</button>
+          <button id="beverages-tab" type="button" role="tab" aria-selected="false" aria-controls="beverages" tabindex="-1">Beverages</button>
+        </div>
+
+        <div class="menu-grid" id="starters" role="tabpanel" aria-labelledby="starters-tab" tabindex="0">
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" alt="Colorful seasonal garden salad" width="600" height="450" loading="lazy">
+            <div>
+              <span class="dish-tag">PLANT BASED</span>
+              <h4>Island Garden <span>$18</span></h4>
+              <p>Garden greens, roasted beetroot, citrus, and toasted seeds with passion-fruit dressing.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80" alt="Fresh vegetables served with creamy cheese" width="600" height="450" loading="lazy">
+            <div>
+              <span class="dish-tag">VEGETARIAN</span>
+              <h4>Burrata &amp; Heirlooms <span>$24</span></h4>
+              <p>Creamy burrata, vine-ripened tomatoes, basil oil, and warm sourdough.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=600&q=80" alt="Freshly prepared seafood starter" width="600" height="450" loading="lazy">
+            <div>
+              <span class="dish-tag">FROM THE OCEAN</span>
+              <h4>Lagoon Prawns <span>$28</span></h4>
+              <p>Chargrilled prawns, coconut-lime sauce, fresh chili, and fragrant coriander.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="menu-grid" id="mains" role="tabpanel" aria-labelledby="mains-tab" tabindex="0" hidden>
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=600&q=80" alt="Roasted fish with vegetables and herbs" width="600" height="450" loading="lazy">
+            <div>
+              <span class="dish-tag">CHEF'S FAVORITE</span>
+              <h4>Reef Fish <span>$46</span></h4>
+              <p>Line-caught fish, charred lemon, garden vegetables, and a delicate saffron broth.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80" alt="Seared steak with a rich sauce" width="600" height="450" loading="lazy">
+            <div>
+              <span class="dish-tag">FROM THE GRILL</span>
+              <h4>Ember-Grilled Tenderloin <span>$64</span></h4>
+              <p>Beef tenderloin, silky potato purée, woodland mushrooms, and peppercorn jus.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=600&q=80" alt="Fresh pasta tossed with green herbs" width="600" height="450" loading="lazy">
+            <div>
+              <span class="dish-tag">VEGETARIAN</span>
+              <h4>Garden Tagliatelle <span>$32</span></h4>
+              <p>Handmade pasta, basil pesto, aged parmesan, and tender seasonal greens.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="menu-grid" id="desserts" role="tabpanel" aria-labelledby="desserts-tab" tabindex="0" hidden>
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Rich chocolate cake with a glossy finish" width="600" height="450" loading="lazy">
+            <div>
+              <span class="dish-tag">A LITTLE INDULGENCE</span>
+              <h4>Chocolate Reverie <span>$18</span></h4>
+              <p>Warm dark chocolate cake, vanilla bean ice cream, and sea-salt caramel.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1488900128323-21503983a07e?auto=format&fit=crop&w=600&q=80" alt="Freshly made fruit ice cream" width="600" height="450" loading="lazy">
+            <div>
+              <span class="dish-tag">PLANT BASED</span>
+              <h4>Island Sorbet Trio <span>$14</span></h4>
+              <p>Mango, coconut, and passion fruit, finished with fresh lime zest.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?auto=format&fit=crop&w=600&q=80" alt="Delicate pastry topped with seasonal fruit" width="600" height="450" loading="lazy">
+            <div>
+              <span class="dish-tag">PASTRY KITCHEN</span>
+              <h4>Seasonal Fruit Tart <span>$16</span></h4>
+              <p>Buttery pastry, vanilla cream, seasonal fruit, and a crisp almond crumble.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="menu-grid" id="beverages" role="tabpanel" aria-labelledby="beverages-tab" tabindex="0" hidden>
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80" alt="An island cocktail served over ice" width="600" height="450" loading="lazy">
+            <div>
+              <span class="dish-tag">SIGNATURE COCKTAIL</span>
+              <h4>Paradise at Dusk <span>$20</span></h4>
+              <p>Aged rum, fresh pineapple, lime, and a whisper of toasted coconut.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80" alt="Refreshing citrus drink garnished with fruit" width="600" height="450" loading="lazy">
+            <div>
+              <span class="dish-tag">ZERO PROOF</span>
+              <h4>Botanical Breeze <span>$12</span></h4>
+              <p>Cucumber, elderflower, fresh mint, and sparkling water over ice.</p>
+            </div>
+          </article>
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80" alt="Roasted specialty coffee beans" width="600" height="450" loading="lazy">
+            <div>
+              <span class="dish-tag">SLOW MORNINGS</span>
+              <h4>Island Coffee Ritual <span>$8</span></h4>
+              <p>Freshly ground specialty beans, brewed your way, with a house-made biscuit.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="section-footnote">Prices in USD, inclusive of taxes. Please share dietary requirements and allergies with your reservation.</p>
+      </div>
+    </section>
+
+    <section class="reservation-section section container" id="reserve" aria-labelledby="reserve-title">
+      <div class="reservation-copy" data-reveal>
+        <p class="eyebrow">MAKE AN EVENING OF IT</p>
+        <h2 id="reserve-title">The best seat?<br><em>Yours.</em></h2>
+        <p>A celebration, a quiet dinner, or simply because you are here. Choose your evening and leave room for something lovely.</p>
+        <div class="reservation-image">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85" alt="An intimate restaurant table arranged for an elegant dinner" width="1000" height="750" loading="lazy">
+        </div>
+        <div class="reservation-details">
+          <span>DINNER DAILY<br><b>18:00–22:00</b></span>
+          <span>DRESS CODE<br><b>Relaxed elegance</b></span>
+        </div>
+      </div>
+
+      <form class="form-panel" id="dining-form" novalidate data-reveal>
+        <p class="eyebrow">THE PALM ROOM</p>
+        <h3>Reserve a table</h3>
+        <p class="form-note">Send a dining request to the reservations team. They will follow up to confirm availability.</p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="dining-date">Date</label>
+            <input id="dining-date" name="date" type="date" required aria-describedby="dining-date-error">
+            <small class="field-error" id="dining-date-error"></small>
+          </div>
+          <div class="field">
+            <label for="dining-time">Time</label>
+            <select id="dining-time" name="time" required aria-describedby="dining-time-error">
+              <option value="18:00">6:00 PM</option>
+              <option value="18:30">6:30 PM</option>
+              <option value="19:00" selected>7:00 PM</option>
+              <option value="19:30">7:30 PM</option>
+              <option value="20:00">8:00 PM</option>
+              <option value="20:30">8:30 PM</option>
+              <option value="21:00">9:00 PM</option>
+            </select>
+            <small class="field-error" id="dining-time-error"></small>
+          </div>
+          <div class="field">
+            <label for="dining-guests">Number of guests</label>
+            <select id="dining-guests" name="guests" required aria-describedby="dining-guests-error">
+              <option value="1">1 guest</option>
+              <option value="2" selected>2 guests</option>
+              <option value="3">3 guests</option>
+              <option value="4">4 guests</option>
+              <option value="5">5 guests</option>
+              <option value="6">6 guests</option>
+              <option value="7">7 guests</option>
+              <option value="8">8 guests</option>
+            </select>
+            <small class="field-error" id="dining-guests-error"></small>
+          </div>
+          <div class="field">
+            <label for="dining-seating">Seating preference</label>
+            <select id="dining-seating" name="seating" required aria-describedby="dining-seating-error">
+              <option value="Outdoor">Outdoor terrace</option>
+              <option value="Indoor">Indoor dining room</option>
+              <option value="Bar">At the bar</option>
+            </select>
+            <small class="field-error" id="dining-seating-error"></small>
+          </div>
+          <div class="field">
+            <label for="dining-name">Your name</label>
+            <input id="dining-name" name="name" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="dining-name-error">
+            <small class="field-error" id="dining-name-error"></small>
+          </div>
+          <div class="field">
+            <label for="dining-email">Email address</label>
+            <input id="dining-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="dining-email-error">
+            <small class="field-error" id="dining-email-error"></small>
+          </div>
+          <div class="field full-width">
+            <label for="dining-requests">Anything we should know? <span>(optional)</span></label>
+            <textarea id="dining-requests" name="requests" rows="3" maxlength="1000" placeholder="A special occasion, dietary needs, or a favorite view…" aria-describedby="dining-requests-error"></textarea>
+            <small class="field-error" id="dining-requests-error"></small>
+          </div>
+        </div>
+
+        <button class="button button-full" type="submit">Send table request</button>
+        <p class="form-note">Times use your device's local time. Seating is a preference, subject to availability.</p>
+        <div class="form-result" id="dining-result" role="status" aria-live="polite"></div>
+      </form>
+    </section>

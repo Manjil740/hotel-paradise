@@ -1,0 +1,19 @@
+<aside class="sidebar">
+  <a class="brand" href="{{ url_for('admin.confirmation') }}" aria-label="Hotel Paradise reservation workspace">{{ brand() }}</a>
+  <nav class="side-nav" aria-label="Reservation shortcuts">
+    <p class="side-label">Reservations</p>
+    <button class="side-link" type="button" data-shortcut="" aria-pressed="true">{{ icon('inbox') }} <span>All requests</span></button>
+    <button class="side-link" type="button" data-shortcut="request_received" aria-pressed="false">{{ icon('clock') }} <span>Needs review</span><span class="side-count" id="pending-count" hidden></span></button>
+    <p class="side-label">Services</p>
+    <button class="side-link" type="button" data-service="room" aria-pressed="false">{{ icon('bed') }} <span>Room stays</span></button>
+    <button class="side-link" type="button" data-service="dining" aria-pressed="false">{{ icon('dining') }} <span>Dining</span></button>
+    <button class="side-link" type="button" data-service="spa" aria-pressed="false">{{ icon('spa') }} <span>Spa</span></button>
+  </nav>
+  <div class="sidebar-bottom">
+    <a class="side-link" href="{{ url_for('home') }}">{{ icon('external') }} <span>Guest website</span></a>
+    <form method="post" action="{{ url_for('admin.sign_out') }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button class="side-link" type="submit">{{ icon('logout') }} <span>Sign out</span></button>
+    </form>
+  </div>
+</aside>

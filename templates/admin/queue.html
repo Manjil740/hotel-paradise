@@ -1,0 +1,83 @@
+<section class="metrics" aria-label="Reservation totals">
+  {% for key, label, description, glyph in [
+    ('', 'All requests', 'Across every service', 'inbox'),
+    ('request_received', 'Pending review', 'Awaiting a decision', 'clock'),
+    ('confirmed', 'Confirmed', 'Approved by staff', 'check'),
+    ('closed', 'Closed', 'Declined or cancelled', 'archive')
+  ] %}
+    <button class="metric" type="button" data-status="{{ key }}" aria-pressed="{{ 'true' if not key else 'false' }}">
+      <span class="metric-top"><span class="metric-icon {{ glyph }}">{{ icon(glyph) }}</span>{{ icon('chevron') }}</span>
+      <span class="metric-label">{{ label }}</span>
+      <strong class="metric-value">—</strong>
+      <span class="metric-description">{{ description }}</span>
+    </button>
+  {% endfor %}
+</section>
+
+<section class="queue" aria-labelledby="queue-title">
+  <header class="queue-heading">
+    <div><h2 id="queue-title" tabindex="-1">Reservation queue</h2><p id="queue-description">Review and manage incoming guest requests.</p></div>
+    <span class="result-tag" id="result-tag" hidden></span>
+  </header>
+  <form id="filters" class="filters" role="search" aria-label="Filter reservations">
+    <div class="filters-main">
+      <label class="search-field">{{ icon('search') }}<span class="sr-only">Search by guest, email or reference</span>
+        <input type="search" name="q" maxlength="254" placeholder="Search guest, email, or reference">
+      </label>
+      <label><span class="sr-only">Service</span><select name="kind"><option value="">All services</option>
+        {% for key, label in kinds.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+      </select></label>
+      <label><span class="sr-only">Sort reservations</span><select name="sort">
+        <option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="service">Earliest service date</option>
+      </select></label>
+      <button type="button" class="button date-toggle" id="date-toggle" aria-expanded="false" aria-controls="date-fields">{{ icon('filter') }} Dates</button>
+    </div>
+    <div class="date-fields" id="date-fields" hidden>
+      <label>Service from <input type="date" name="from"></label>
+      <label>Service through <input type="date" name="to"></label>
+      <button class="button" type="button" id="clear-dates">Clear dates</button>
+    </div>
+    <div class="filter-status" role="group" aria-label="Reservation status">
+      <button type="button" data-status="" aria-pressed="true">All statuses</button>
+      {% for key, label in statuses.items() %}
+        <button type="button" data-status="{{ key }}" aria-pressed="false">{{ label }}</button>
+      {% endfor %}
+      <button type="button" data-status="closed" aria-pressed="false" hidden>Closed</button>
+    </div>
+  </form>
+  <p class="notice" id="list-error" role="alert" hidden></p>
+  <div id="results" aria-busy="true">
+    <table class="reservations" id="reservation-table" role="table" hidden>
+      <caption class="sr-only">Matching reservation requests</caption>
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Guest</th><th scope="col" role="columnheader">Reservation</th>
+        <th scope="col" role="columnheader">Service date</th><th scope="col" role="columnheader">Status</th>
+        <th scope="col" role="columnheader"><span class="sr-only">Actions</span></th></tr></thead>
+      <tbody id="reservation-rows" role="rowgroup"></tbody>
+    </table>
+    <div class="queue-state" id="queue-state">
+      <span class="state-icon">{{ icon('inbox') }}</span>
+      <h3 id="state-title">Loading reservations…</h3>
+      <p id="state-copy"></p>
+      <button class="button" id="clear-filters" type="button" hidden>Clear filters</button>
+    </div>
+  </div>
+  <footer class="queue-footer">
+    <p id="result-count" role="status" aria-live="polite">Loading requests…</p>
+    <div class="pagination" aria-label="Pagination">
+      <button class="button icon-button" id="previous" type="button" aria-label="Previous page" disabled>{{ icon('back') }}</button>
+      <span id="page-position">1 / 1</span>
+      <button class="button icon-button" id="next" type="button" aria-label="Next page" disabled>{{ icon('chevron') }}</button>
+    </div>
+  </footer>
+</section>
+<p id="workspace-message" class="toast" role="status" aria-live="polite"></p>
+
+<template id="reservation-row">
+  <tr role="row">
+    <td role="cell"><div class="guest"><span class="guest-avatar" aria-hidden="true"></span><div><strong class="guest-name"></strong><span class="secondary guest-email"></span></div></div></td>
+    <td role="cell" data-label="Reservation"><strong class="booking-name"></strong><span class="secondary booking-meta"></span></td>
+    <td role="cell" data-label="Service date"><strong class="booking-date"></strong><span class="secondary date-meta"></span></td>
+    <td role="cell"><span class="badge"></span></td>
+    <td role="cell" class="row-action"><button type="button" class="button review-button">Review {{ icon('chevron') }}</button></td>
+  </tr>
+</template>

@@ -1,0 +1,73 @@
+    <section class="quick-booking container" aria-label="Plan your island escape">
+      <div class="tabs booking-tabs" id="booking-tabs" role="tablist" aria-label="Reservation type" data-tab-group>
+        <button id="rooms-tab" type="button" role="tab" aria-selected="true" aria-controls="quick-rooms">Rooms</button>
+        <button id="dining-tab" type="button" role="tab" aria-selected="false" aria-controls="quick-dining" tabindex="-1">Dining</button>
+        <button id="spa-tab" type="button" role="tab" aria-selected="false" aria-controls="quick-spa" tabindex="-1">Spa</button>
+      </div>
+
+      <div id="quick-rooms" role="tabpanel" aria-labelledby="rooms-tab">
+        <form id="quick-room-form" class="quick-form" novalidate>
+          <div class="field">
+            <label for="quick-checkin">Check-in</label>
+            <input id="quick-checkin" name="checkin" type="date" required aria-describedby="quick-checkin-error">
+            <small class="field-error" id="quick-checkin-error"></small>
+          </div>
+          <div class="field">
+            <label for="quick-checkout">Check-out</label>
+            <input id="quick-checkout" name="checkout" type="date" required aria-describedby="quick-checkout-error">
+            <small class="field-error" id="quick-checkout-error"></small>
+          </div>
+          <div class="field">
+            <label for="quick-guests">Guests</label>
+            <select id="quick-guests" name="guests" aria-describedby="quick-guests-error">
+              {% for size in range(1, largest_party + 1) %}
+              <option value="{{ size }}"{% if size == 2 %} selected{% endif %}>{{ size }} {{ 'guest' if size == 1 else 'guests' }}</option>
+              {% endfor %}
+            </select>
+            <small class="field-error" id="quick-guests-error"></small>
+          </div>
+          <button class="button" type="submit">Explore your stay</button>
+        </form>
+      </div>
+
+      <div id="quick-dining" role="tabpanel" aria-labelledby="dining-tab" hidden>
+        <form id="quick-dining-form" class="quick-form quick-form-three" novalidate>
+          <div class="field">
+            <label for="quick-dining-date">Dining date</label>
+            <input id="quick-dining-date" name="date" type="date" required aria-describedby="quick-dining-date-error">
+            <small class="field-error" id="quick-dining-date-error"></small>
+          </div>
+          <div class="field">
+            <label for="quick-dining-guests">Your party</label>
+            <select id="quick-dining-guests" name="guests" aria-describedby="quick-dining-guests-error">
+              <option value="2">2 guests</option>
+              <option value="4">4 guests</option>
+              <option value="6">6 guests</option>
+              <option value="8">8 guests</option>
+            </select>
+            <small class="field-error" id="quick-dining-guests-error"></small>
+          </div>
+          <button class="button" type="submit">Find your table</button>
+        </form>
+      </div>
+
+      <div id="quick-spa" role="tabpanel" aria-labelledby="spa-tab" hidden>
+        <form id="quick-spa-form" class="quick-form quick-form-three" novalidate>
+          <div class="field">
+            <label for="quick-spa-date">Your day of calm</label>
+            <input id="quick-spa-date" name="date" type="date" required aria-describedby="quick-spa-date-error">
+            <small class="field-error" id="quick-spa-date-error"></small>
+          </div>
+          <div class="field">
+            <label for="quick-treatment">Choose a ritual</label>
+            <select id="quick-treatment" name="treatment" aria-describedby="quick-treatment-error">
+              <option value="ritual">Island restoration · 90 min</option>
+              <option value="massage">Ocean stone massage · 60 min</option>
+              <option value="facial">Botanical facial · 60 min</option>
+            </select>
+            <small class="field-error" id="quick-treatment-error"></small>
+          </div>
+          <button class="button" type="submit">Make time for yourself</button>
+        </form>
+      </div>
+    </section>

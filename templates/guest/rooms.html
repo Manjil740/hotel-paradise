@@ -1,0 +1,50 @@
+<section class="section rooms-section" id="rooms" aria-labelledby="rooms-title">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <div>
+        <p class="eyebrow">THE ART OF STAYING</p>
+        <h2 id="rooms-title">Your own piece<br>of <em>paradise.</em></h2>
+      </div>
+      <p>From king rooms by the lagoon to private villas for the whole family.</p>
+    </div>
+
+    <div class="catalog-toolbar" id="room-filters" hidden>
+      <div class="catalog-filters" role="group" aria-label="Filter stays by type">
+        <button type="button" data-room-filter="" aria-pressed="true">All stays</button>
+        {% for category in room_categories %}
+        <button type="button" data-room-filter="{{ category }}" aria-pressed="false">{{ category }}</button>
+        {% endfor %}
+      </div>
+      <p id="room-count" role="status">{{ rooms|length }} stays</p>
+    </div>
+
+    <div class="room-grid">
+      {% for key, room in rooms.items() %}
+      <article class="room-card" data-room-category="{{ room.category }}">
+        <div class="room-card-inner">
+          <div class="room-image">
+            <img src="https://images.unsplash.com/{{ room.image }}?auto=format&amp;fit=crop&amp;q=78&amp;w=800"
+              srcset="https://images.unsplash.com/{{ room.image }}?auto=format&amp;fit=crop&amp;q=78&amp;w=480 480w, https://images.unsplash.com/{{ room.image }}?auto=format&amp;fit=crop&amp;q=78&amp;w=800 800w"
+              sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 31vw"
+              alt="{{ room.alt }}" width="800" height="550" loading="lazy" decoding="async">
+            <span class="image-label">{{ room.category }}</span>
+          </div>
+          <div class="room-content">
+            <div class="room-meta"><span>{{ room.area }} m²</span><span>Up to {{ room.capacity }} guests</span><span>{{ room.layout }}</span></div>
+            <h3>{{ room.name }}</h3>
+            <p>{{ room.description }}</p>
+            <ul class="room-features">
+              {% for feature in room.features %}<li>{{ feature }}</li>{% endfor %}
+            </ul>
+            <div class="room-bottom">
+              <p><strong>${{ '{:,}'.format(room.rate) }}</strong><span> / night</span></p>
+              <button class="text-link" type="button" data-book-room="{{ key }}" aria-label="Request {{ room.name }}">Request stay <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="section-footnote">Nightly rates in USD, inclusive of taxes. Availability is confirmed by the reservations team.</p>
+  </div>
+</section>

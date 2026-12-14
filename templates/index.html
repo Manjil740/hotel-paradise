@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101614">
+  <meta name="description" content="A quieter kind of extraordinary. Explore Hotel Paradise: ocean-facing stays, thoughtful dining, and restorative island rituals.">
+  <title>Hotel Paradise — A world of your own</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#home" aria-label="Hotel Paradise home">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M8 34h32M12 39h24M16 44h16M10 29a14 14 0 0 1 28 0M24 1v7M5 9l5 5M43 9l-5 5M1 25h7M40 25h7" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M24 13v16M18 18l6-5 6 5" stroke="currentColor" stroke-width="1.4"/>
+      </svg>
+      <span>PARADISE<small>HOTEL &amp; RETREAT</small></span>
+    </a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+      <a href="#rooms">The stay</a>
+      <a href="#dining">The table</a>
+      <a href="#wellness">The rituals</a>
+      <a href="#gallery">The island</a>
+      <a class="mobile-reserve" href="#reserve">Reserve a table</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+        </svg>
+      </button>
+      <button class="button button-small nav-book" type="button" data-book-room="deluxe">Find your stay</button>
+      <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <img class="hero-image" src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=2400&q=85" alt="Overwater villas stretching into a turquoise island lagoon" fetchpriority="high" width="2400" height="1600">
+      <div class="hero-shade"></div>
+      <div class="hero-copy container">
+        <p class="eyebrow light">AN ISLAND. A FEELING. A WORLD OF YOUR OWN.</p>
+        <h1 id="hero-title">Some places<br>stay <em>with you.</em></h1>
+        <p>Leave the everyday on the mainland.<br>Find your own rhythm at Hotel Paradise.</p>
+        <a class="text-link light" href="#rooms">Discover your sanctuary <span class="link-line" aria-hidden="true"></span></a>
+      </div>
+      <div class="hero-bottom container">
+        <span>BAREFOOT LUXURY · INDIAN OCEAN</span>
+        <a href="#introduction">SCROLL TO EXHALE <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    {% include 'guest/quick-booking.html' %}
+
+    <section class="introduction section container" id="introduction" data-reveal>
+      <div>
+        <p class="eyebrow">WELCOME TO YOUR ELSEWHERE</p>
+        <h2>A little closer to nature.<br>A little closer to <em>yourself.</em></h2>
+      </div>
+      <div class="intro-note">
+        <p>Some luxuries cannot be measured. The stillness of an early swim. A table set beneath the stars. The feeling that, for a little while, the whole world can wait.</p>
+        <p>Between a palm-fringed shore and an endless blue horizon, Paradise is an invitation to slow down beautifully.</p>
+        <span class="signature">Naturally extraordinary.</span>
+      </div>
+    </section>
+
+    {% include 'guest/rooms.html' %}
+
+    {% include 'guest/dining.html' %}
+
+    {% include 'guest/wellness.html' %}
+
+    <section class="gallery-section section container" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-heading" data-reveal>
+        <div>
+          <p class="eyebrow">POSTCARDS FROM PARADISE</p>
+          <h2 id="gallery-title">Wish you<br><em>were here.</em></h2>
+        </div>
+        <p>A glimpse of the days that await.<br>Select a moment to take a closer look.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <button class="gallery-item tall" type="button" data-gallery="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1800&q=90" data-caption="Salt in the air. Sand between your toes." aria-label="View the tropical shoreline">
+          <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=800&q=85" alt="Palm-fringed tropical shoreline" width="800" height="1100" loading="lazy">
+          <span>The slow life</span>
+        </button>
+        <button class="gallery-item" type="button" data-gallery="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1800&q=90" data-caption="Afternoons with nowhere else to be." aria-label="View the resort pool">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=85" alt="Resort swimming pool surrounded by sun loungers" width="800" height="600" loading="lazy">
+          <span>Endless afternoons</span>
+        </button>
+        <button class="gallery-item tall" type="button" data-gallery="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1800&q=90" data-caption="An open invitation to do a little less." aria-label="View a sunlit pool terrace">
+          <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=85" alt="Beautiful sunlit resort terrace beside the water" width="800" height="1100" loading="lazy">
+          <span>A different rhythm</span>
+        </button>
+        <button class="gallery-item" type="button" data-gallery="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1800&q=90" data-caption="The ocean has a way of putting everything in perspective." aria-label="View the ocean horizon">
+          <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=85" alt="Waves rolling toward a quiet shore" width="800" height="600" loading="lazy">
+          <span>Blue, as far as you can see</span>
+        </button>
+        <button class="gallery-item" type="button" data-gallery="https://images.unsplash.com/photo-1540202404-a2f29016b523?auto=format&fit=crop&w=1800&q=90" data-caption="A new perspective, just beyond the familiar." aria-label="View a peaceful waterside landscape">
+          <img src="https://images.unsplash.com/photo-1540202404-a2f29016b523?auto=format&fit=crop&w=800&q=85" alt="Tropical palms overlooking clear island water" width="800" height="600" loading="lazy">
+          <span>Room to wander</span>
+        </button>
+        <button class="gallery-item" type="button" data-gallery="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=1800&q=90" data-caption="The kind of golden hour you wish would last forever." aria-label="View the golden-hour landscape">
+          <img src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=800&q=85" alt="Warm evening light over a peaceful shoreline" width="800" height="600" loading="lazy">
+          <span>Chasing the last light</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="testimonials-section section" aria-labelledby="testimonials-title">
+      <div class="container testimonial-layout">
+        <div data-reveal>
+          <p class="eyebrow">THE FEELING LINGERS</p>
+          <h2 id="testimonials-title">Beautiful stays.<br><em>Lasting stories.</em></h2>
+          <p class="muted">Illustrative guest stories from our island concept.</p>
+        </div>
+
+        <div class="testimonial-slider" id="testimonials-slider" role="region" aria-roledescription="carousel" aria-label="Guest stories">
+          <div class="quote-mark" aria-hidden="true">“</div>
+
+          <figure class="testimonial-slide">
+            <blockquote>We arrived with a full itinerary. By the second morning, we had forgotten every plan. Paradise gave us something better: time for each other.</blockquote>
+            <figcaption>
+              <span class="guest-avatar" aria-hidden="true">EJ</span>
+              <span>Emma &amp; James<small>A week in the Horizon Suite</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial-slide" hidden>
+            <blockquote>The little things stayed with us. Coffee just as the sun came up, a perfectly quiet beach, and dinners that somehow lasted all evening.</blockquote>
+            <figcaption>
+              <span class="guest-avatar" aria-hidden="true">AS</span>
+              <span>Amara &amp; Sam<small>A long weekend in Ocean Deluxe</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial-slide" hidden>
+            <blockquote>Three generations, one villa, and memories we will talk about for years. The children loved the pool. We loved not having to think about a thing.</blockquote>
+            <figcaption>
+              <span class="guest-avatar" aria-hidden="true">ML</span>
+              <span>The Laurent family<small>A family escape in the Presidential Villa</small></span>
+            </figcaption>
+          </figure>
+
+          <div class="testimonial-controls">
+            <span id="testimonial-position" aria-live="polite">1 / 3</span>
+            <div>
+              <button class="icon-button" id="testimonial-prev" type="button" aria-label="Previous guest story">‹</button>
+              <button class="icon-button" id="testimonial-pause" type="button" aria-label="Pause guest stories" aria-pressed="false">Ⅱ</button>
+              <button class="icon-button" id="testimonial-next" type="button" aria-label="Next guest story">›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-section container" data-reveal>
+      <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+      <h2>Give yourself<br><em>something to look forward to.</em></h2>
+      <button class="button" type="button" data-book-room="deluxe">Let’s make it Paradise</button>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="#home">PARADISE<span>AN EXTRAORDINARY KIND OF EVERYDAY.</span></a>
+          <p>Come for the island.<br>Stay for the feeling.</p>
+        </div>
+
+        <form id="newsletter-form" class="newsletter-form" novalidate>
+          <label for="newsletter-email">A little Paradise in your inbox.</label>
+          <p>Island stories, seasonal menus, and reasons to escape.</p>
+          <div class="newsletter-row">
+            <div class="field">
+              <input id="newsletter-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="Your email address" aria-describedby="newsletter-email-error newsletter-note">
+              <small class="field-error" id="newsletter-email-error"></small>
+            </div>
+            <button class="button" type="submit">Join the list</button>
+          </div>
+          <small id="newsletter-note">We will use this address for Hotel Paradise updates.</small>
+          <p id="newsletter-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <h3>Stay a little longer</h3>
+          <a href="#rooms">Rooms &amp; suites</a>
+          <a href="#dining">The Palm Room</a>
+          <a href="#wellness">Spa &amp; wellbeing</a>
+          <a href="#gallery">Explore the island</a>
+        </div>
+        <div>
+          <h3>Let us take care of it</h3>
+          <button type="button" data-book-room="villa">Plan a family stay</button>
+          <a href="#reserve">Celebrate over dinner</a>
+          <button type="button" data-open-dialog="spa-dialog">Arrange a spa day</button>
+          <a href="#introduction">Our philosophy</a>
+        </div>
+        <div>
+          <h3>Stay connected</h3>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span class="sr-only">(opens Instagram in a new tab)</span></a>
+          <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest <span class="sr-only">(opens Pinterest in a new tab)</span></a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook <span class="sr-only">(opens Facebook in a new tab)</span></a>
+          <span class="footer-note">Follow your sense of wonder.</span>
+        </div>
+        <div class="map-card">
+          <svg viewBox="0 0 340 180" role="img" aria-label="Illustrated island map showing the hotel beside a lagoon">
+            <defs>
+              <pattern id="waves" width="32" height="24" patternUnits="userSpaceOnUse">
+                <path d="M0 12q8-6 16 0t16 0" fill="none" stroke="currentColor" stroke-width=".5" opacity=".25"/>
+              </pattern>
+            </defs>
+            <rect width="340" height="180" fill="url(#waves)"/>
+            <path d="M102 29C140 5 222 24 245 66S220 155 164 153 75 105 102 29Z" fill="currentColor" opacity=".13"/>
+            <path d="M122 44C151 26 207 38 224 70S201 134 166 132 102 99 122 44Z" fill="none" stroke="currentColor" opacity=".65"/>
+            <path d="M169 68c-17 0-21 17 0 37 21-20 17-37 0-37Z" fill="currentColor"/>
+            <circle cx="169" cy="82" r="5" fill="#17221e"/>
+            <text x="270" y="32" fill="currentColor" font-family="Inter, sans-serif" font-size="12">N</text>
+            <path d="M275 40v23m-4-18 4-5 4 5" stroke="currentColor" fill="none"/>
+          </svg>
+          <span>Somewhere wonderfully away.</span>
+          <small>Island setting · illustrated map</small>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Hotel Paradise. A hospitality design concept.</span>
+        <div>
+          <button type="button" data-open-dialog="privacy-dialog">Privacy</button>
+          <button type="button" data-open-dialog="terms-dialog">Booking information</button>
+          <a href="#home">Back to the beginning</a>
+          <a href="{{ url_for('admin.confirmation') }}">Staff access</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  {% include 'guest/stay-dialog.html' %}
+
+  {% include 'guest/spa-dialog.html' %}
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Close gallery">×</button>
+    <figure>
+      <img id="lightbox-image" src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1800&q=90" alt="Tropical shoreline">
+      <figcaption id="lightbox-caption">Salt in the air. Sand between your toes.</figcaption>
+    </figure>
+    <div class="lightbox-controls">
+      <button class="icon-button" id="lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+      <span id="lightbox-count" aria-live="polite">1 / 6</span>
+      <button class="icon-button" id="lightbox-next" type="button" aria-label="Next photo">›</button>
+    </div>
+  </dialog>
+
+  <dialog class="info-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+    <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Close privacy information">×</button>
+    <p class="eyebrow">YOUR PRIVACY</p>
+    <h2 id="privacy-title">Simple by design.</h2>
+    <p>This demonstration stores reservation requests and newsletter signups in a local database. Reservation details are available to the reservations team.</p>
+    <p>Your selected color theme is saved in your browser's local storage. Images are served by Unsplash and fonts by Google Fonts; those providers receive standard connection information when assets load. External social links open their respective platforms.</p>
+  </dialog>
+
+  <dialog class="info-dialog" id="terms-dialog" aria-labelledby="terms-title">
+    <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Close booking information">×</button>
+    <p class="eyebrow">BEFORE YOU ARRIVE</p>
+    <h2 id="terms-title">A few thoughtful details.</h2>
+    <p>Hotel Paradise is a hospitality design concept. Rates, accommodations, menus, and guest stories are illustrative. Reservation requests are stored locally but do not check inventory, secure a room or table, or process payments.</p>
+    <p>Displayed prices are in USD and include taxes. Room estimates include breakfast. Check-in is from 3 PM and check-out is by 11 AM. Dining seating preferences are requests. Spa prices are per person.</p>
+    <p>A live booking service would provide verified availability, cancellation terms, and a confirmation before any reservation is finalized.</p>
+  </dialog>
+
+  <noscript>
+    <div class="noscript-message">Enable JavaScript to send requests, use menu tabs and gallery controls, and change the color theme.</div>
+  </noscript>
+</body>
+</html>

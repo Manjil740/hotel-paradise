@@ -1,0 +1,38 @@
+<dialog class="detail" id="reservation-detail" aria-labelledby="detail-title">
+  <div class="detail-shell">
+    <header class="detail-header">
+      <div><p class="detail-reference" id="detail-reference">Reservation details</p><h2 id="detail-title">Reservation</h2></div>
+      <button class="button icon-button" type="button" id="close-detail" autofocus aria-label="Close reservation details">{{ icon('close') }}</button>
+    </header>
+    <div class="detail-body">
+      <p id="detail-message" class="detail-message" role="status"></p>
+      <div class="notice" id="detail-error" role="alert" hidden></div>
+      <button class="button" type="button" id="reload-detail" hidden>Reload reservation</button>
+      <div id="detail-content" hidden>
+        <section class="detail-summary" aria-labelledby="booking-heading">
+          <div><h3 id="booking-heading"></h3><p id="booking-description"></p></div>
+          <span class="badge" id="detail-badge"></span>
+        </section>
+        <dl class="detail-fields" id="detail-fields"></dl>
+
+        <form class="review-form" id="review-form">
+          <fieldset id="review-fields">
+            <legend>Review decision</legend>
+            <label for="decision">Reservation status</label>
+            <select id="decision" name="status" aria-describedby="decision-hint"></select>
+            <p class="help" id="decision-hint">Saving updates the record. Contact the guest separately.</p>
+            <div class="note-label"><label for="staff-note">Internal note</label><span id="note-count"></span></div>
+            <textarea id="staff-note" name="note" maxlength="2000" rows="4" placeholder="Record availability checks or guest follow-up…" aria-describedby="note-hint"></textarea>
+            <p class="help" id="note-hint">Visible to staff in this workspace.</p>
+            <button class="button primary" id="save-review" type="submit" disabled>{{ icon('check') }} <span>Save changes</span></button>
+          </fieldset>
+        </form>
+
+        <section class="activity" aria-labelledby="activity-heading">
+          <h3 id="activity-heading">Activity</h3>
+          <ol id="activity-list"></ol>
+        </section>
+      </div>
+    </div>
+  </div>
+</dialog>

@@ -1,0 +1,30 @@
+<main class="signin">
+  <section class="signin-brand" aria-label="Hotel Paradise">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="Hotel Paradise guest website">{{ brand() }}</a>
+    <div class="signin-intro">
+      <p>Hotel Paradise front desk</p>
+      <h1>Reservations<br>workspace</h1>
+      <p>Manage guest stays, dining, and spa appointments in one place.</p>
+    </div>
+    <a class="site-link" href="{{ url_for('home') }}">{{ icon('back') }} Return to the guest website</a>
+  </section>
+  <section class="signin-panel" aria-labelledby="sign-in-title">
+    <div class="signin-card">
+      <span class="metric-icon check">{{ icon('shield') }}</span>
+      <h2 id="sign-in-title">Staff sign in</h2>
+      {% if configured %}
+        <p>Enter the front-desk password to open the reservation queue.</p>
+        {% if login_error %}<p class="notice" id="password-error" role="alert">{{ login_error }}</p>{% endif %}
+        <form method="post" action="{{ url_for('admin.confirmation') }}">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <label for="password">Staff password</label>
+          <input name="password" id="password" type="password" autocomplete="current-password" required
+            {% if login_error %}aria-describedby="password-error" aria-invalid="true"{% endif %}>
+          <button class="button primary" type="submit">Sign in {{ icon('chevron') }}</button>
+        </form>
+      {% else %}
+        <p class="notice">Staff sign-in is unavailable. Configure the admin password and session key, then restart Flask.</p>
+      {% endif %}
+    </div>
+  </section>
+</main>

@@ -1,0 +1,60 @@
+  <dialog class="reservation-dialog" id="spa-dialog" aria-labelledby="spa-title">
+    <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Close spa reservation">×</button>
+
+    <form id="spa-form" novalidate>
+      <p class="eyebrow">THE SANCTUARY SPA</p>
+      <h2 id="spa-title">Time, just for you.</h2>
+      <p class="form-note">Send a spa request to the reservations team. They will follow up to confirm availability.</p>
+
+      <div class="form-grid">
+        <div class="field full-width">
+          <label for="spa-treatment">Your ritual</label>
+          <select id="spa-treatment" name="treatment" required aria-describedby="spa-treatment-error">
+            <option value="ritual">Island Restoration · 90 min · $180</option>
+            <option value="massage">Ocean Stone Massage · 60 min · $140</option>
+            <option value="facial">Botanical Radiance Facial · 60 min · $120</option>
+          </select>
+          <small class="field-error" id="spa-treatment-error"></small>
+        </div>
+        <div class="field">
+          <label for="spa-date">Date</label>
+          <input id="spa-date" name="date" type="date" required aria-describedby="spa-date-error">
+          <small class="field-error" id="spa-date-error"></small>
+        </div>
+        <div class="field">
+          <label for="spa-time">Time</label>
+          <select id="spa-time" name="time" required aria-describedby="spa-time-error">
+            <option value="09:00">9:00 AM</option>
+            <option value="10:30">10:30 AM</option>
+            <option value="12:00">12:00 PM</option>
+            <option value="13:30">1:30 PM</option>
+            <option value="15:00">3:00 PM</option>
+            <option value="16:30">4:30 PM</option>
+          </select>
+          <small class="field-error" id="spa-time-error"></small>
+        </div>
+        <div class="field">
+          <label for="spa-guests">Guests</label>
+          <select id="spa-guests" name="guests" required aria-describedby="spa-guests-error">
+            <option value="1">1 guest</option>
+            <option value="2">2 guests</option>
+          </select>
+          <small class="field-error" id="spa-guests-error"></small>
+        </div>
+        <div class="field">
+          <label for="spa-name">Your name</label>
+          <input id="spa-name" name="name" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="spa-name-error">
+          <small class="field-error" id="spa-name-error"></small>
+        </div>
+        <div class="field full-width">
+          <label for="spa-email">Email address</label>
+          <input id="spa-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="spa-email-error">
+          <small class="field-error" id="spa-email-error"></small>
+        </div>
+      </div>
+
+      <button class="button button-full" type="submit">Send spa request</button>
+      <p class="form-note">Prices per person, inclusive of taxes. Appointment times use your device's local time.</p>
+      <div class="form-result" id="spa-result" role="status" aria-live="polite"></div>
+    </form>
+  </dialog>
